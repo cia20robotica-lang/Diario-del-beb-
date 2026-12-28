@@ -49,6 +49,12 @@ self.nube={async use(n){await boot();return n==='db'?{doc:D,collection:Co}:{id:a
   async invitar(){const{data,error}=await sb.rpc('create_invite');if(error)throw error;return data.match(/.{4}/g).join('-')},
   async nombre(n){if(uid)await sb.from('members').update({name:n}).eq('user_id',uid)},pendientes:()=>out.size,
   copia:()=>JSON.stringify({app:'Diario del bebé',fecha:new Date().toISOString(),registros:Object.fromEntries([...new Set([...docs.keys(),...out.keys()])].filter(p=>get(p)!==undefined).sort().map(p=>[p,get(p)]))},null,1),
-  async salir(){await sb.auth.signOut({scope:'local'});await wipe();try{localStorage.removeItem('bebe-yo')}catch{}location.reload()},
+  /* avisos: 'no' (el celular no puede), 'instala', 'bloqueado', 'apagado' o 'encendido' */
+  async avisos(){const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!('serviceWorker'in navigator)||!('PushManager'in self)||!('Notification'in self))return /iPhone|iPad/.test(navigator.userAgent)&&!app?'instala':'no';if(Notification.permission==='denied')return'bloqueado';const r=await navigator.serviceWorker.getRegistration();return r&&Notification.permission==='granted'&&await r.pushManager.getSubscription()?'encendido':'apagado'},
+  async avisar(){if(await Notification.requestPermission()!=='granted')throw{txt:'permiso'};const r=await navigator.serviceWorker.ready,q=await fetch(C.url+'/functions/v1/avisos');if(!q.ok)throw{};const{publicKey:k}=await q.json(),b=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-k.length%4)%4)),c=>c.charCodeAt(0));
+    const o=await r.pushManager.getSubscription();if(o)await o.unsubscribe();await this.anota(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b}))},
+  async anota(s){const j=s.toJSON(),{error}=await sb.rpc('save_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_tz:Intl.DateTimeFormat().resolvedOptions().timeZone||''});if(error){await s.unsubscribe();throw error}},
+  async callar(){const r=await navigator.serviceWorker?.getRegistration(),s=await r?.pushManager?.getSubscription();if(s){await sb.rpc('drop_push',{p_endpoint:s.endpoint});await s.unsubscribe()}},
+  async salir(){await this.callar().catch(()=>{});await sb.auth.signOut({scope:'local'});await wipe();try{localStorage.removeItem('bebe-yo')}catch{}location.reload()},
   async borrarCuenta(){const{error}=await sb.rpc('delete_my_account');if(error)throw error;await self.nube.salir()}};
 })();
