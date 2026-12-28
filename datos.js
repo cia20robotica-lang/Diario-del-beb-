@@ -55,6 +55,7 @@ self.nube={async use(n){await boot();return n==='db'?{doc:D,collection:Co}:{id:a
     const o=await r.pushManager.getSubscription();if(o)await o.unsubscribe();await this.anota(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b}))},
   async anota(s){const j=s.toJSON(),{error}=await sb.rpc('save_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_tz:Intl.DateTimeFormat().resolvedOptions().timeZone||''});if(error){await s.unsubscribe();throw error}},
   async callar(){const r=await navigator.serviceWorker?.getRegistration(),s=await r?.pushManager?.getSubscription();if(s){await sb.rpc('drop_push',{p_endpoint:s.endpoint});await s.unsubscribe()}},
+  async ultima(){const{data,error}=await sb.rpc('ultima_copia');if(error)throw error;return data},
   async salir(){await this.callar().catch(()=>{});await sb.auth.signOut({scope:'local'});await wipe();try{localStorage.removeItem('bebe-yo')}catch{}location.reload()},
   async borrarCuenta(){const{error}=await sb.rpc('delete_my_account');if(error)throw error;await self.nube.salir()}};
 })();
