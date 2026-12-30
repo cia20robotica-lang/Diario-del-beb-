@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Diario del bebé</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MuhVrxLYLmUHdvrhK7mQdG/0IxTDMtaEIyWu8aGthqQ=' 'sha256-8rd8iwlcvrfsLoSlAZe/od553qLVdcHKiuxYT3vCBNg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://yuqyholddkmnyldifhey.supabase.co wss://yuqyholddkmnyldifhey.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MuhVrxLYLmUHdvrhK7mQdG/0IxTDMtaEIyWu8aGthqQ=' 'sha256-eTjfphLVHNCj0OWaflwnB3tYGbYQb+Umv70DRMtYBxw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://yuqyholddkmnyldifhey.supabase.co wss://yuqyholddkmnyldifhey.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#ffd9d6"><meta name="description" content="El diario de tu bebé, compartido en familia.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icono-192.png"><link rel="apple-touch-icon" href="img/icono-180.png">
@@ -361,7 +361,7 @@ function tomaV(n){const k=ymd(Date.now()),t={...(mama[k]?.t||{})};if(t[n])delete
 
 /* ---------- textos ---------- */
 function title(e){switch(e.t){case'bath':return'Baño';case'play':return(e.name||'Juego')+(e.min?' · '+e.min+' min':'');case'feed':return e.end===null?'Está comiendo':e.k==='pecho'?'Pecho'+(e.min?' '+e.min+' min':''):e.k==='solido'?'Sólidos':'Biberón '+(e.ml||0)+' ml';case'sleep':return e.end?'Durmió '+dur(e.end-e.at):'Se durmió';case'diaper':return e.pee&&e.poo?'Pipí y popó':e.poo?'Popó':'Pipí';case'med':return e.name||'Medicamento';case'temp':return n1(e.c)+' °C'}return'Registro'}
-function sub2(e){const a=[];if(e.t==='feed'){if(e.k==='formula')a.push('Fórmula');if(e.k==='materna')a.push('Leche materna');if(e.k==='mix')a.push(e.end===null?'Mix':'Mix: '+(e.mlf||0)+' fórmula y '+(e.mlm||0)+' materna');if(e.k==='pecho')a.push({izq:'Izquierdo',der:'Derecho',ambos:'Ambos lados'}[e.side]||'');if(e.end===null){if(e.prep)a.push(e.prep+' ml preparados')}else{if(e.min&&e.k!=='pecho')a.push('tardó '+e.min+' min');if(e.prep>e.ml)a.push('dejó '+(e.prep-e.ml)+' ml');if(e.re)a.push('segundo intento')}}if(e.t==='sleep')a.push(e.end?'hasta '+hm(e.end):'sigue durmiendo');if(e.t==='med'&&e.dose)a.push(e.dose);if(e.t==='temp')a.push('En '+(WHERE[e.place]||''));if(e.note)a.push(e.note);return a.filter(Boolean).join(' · ')}
+function sub2(e){const a=[];if(e.t==='feed'){if(e.k==='formula')a.push('Fórmula');if(e.k==='materna')a.push('Leche materna');if(e.k==='mix')a.push(e.end===null?'Mix':'Mix: '+(e.mlf||0)+' fórmula y '+(e.mlm||0)+' materna');if(e.k==='pecho')a.push({izq:'Izquierdo',der:'Derecho',ambos:'Ambos lados'}[e.side]||'');if(e.end===null){if(e.prep)a.push(e.prep+' ml preparados')}else{if(e.min&&e.k!=='pecho')a.push('tardó '+e.min+' min');if(e.prep>e.ml)a.push('dejó '+(e.prep-e.ml)+' ml');if(e.re)a.push('segundo intento');if(e.gas)a.push('eructó')}}if(e.t==='sleep')a.push(e.end?'hasta '+hm(e.end):'sigue durmiendo');if(e.t==='med'&&e.dose)a.push(e.dose);if(e.t==='temp')a.push('En '+(WHERE[e.place]||''));if(e.note)a.push(e.note);return a.filter(Boolean).join(' · ')}
 const row=e=>`<div class="sw"><button type="button" class="rm" data-rm="${esc(e.id)}" tabindex="-1">Eliminar</button><button type="button" class="ev" data-edit="${esc(e.id)}"><i style="background:var(${TINT[e.t]||'--tfe'})">${art(e.t)}</i><span><b>${esc(title(e))}</b><small>${esc(sub2(e))}</small></span><time>${hm(e.at)}<small>${esc(e.who||'')}</small></time></button></div>`;
 function feverMsg(c,place,at){const d=days(at);if(d==null)return'';const lim=d<=92?38:d<183?38.3:39.4;
   if(c>=lim)return d<=92?'Con 3 meses o menos, 38 °C o más requiere llamar al pediatra o a la emergencia ahora mismo, aunque se vea bien.':'Con esta temperatura a su edad, avisa hoy al pediatra. Si respira con dificultad, está muy decaído o convulsiona, llama a emergencias.';
@@ -418,7 +418,7 @@ function vHoy(){const n=Date.now(),lf=of('feed')[0],z=asleep(),ld=of('diaper')[0
   if(z&&n-z.at>12*H)h+=`<div class="note"><h3>Lleva más de 12 horas marcado como dormido</h3><p>Quizás faltó registrar que despertó.</p><button class="go" data-open="sleep">Registrar cuándo despertó</button></div>`;
   if(fz&&n-fz.at>2*H)h+=`<div class="note"><h3>El reloj de comida lleva más de 2 horas</h3><p>Quizás faltó marcar que terminó.</p><button class="go" data-open="feed">Registrar cuándo terminó</button></div>`;
   const ma=medAlerts();let AV='';if(ma.length)AV+=`<div class="note" style="gap:16px">${ma.slice(0,3).map(q=>li(q.i,q.t,q.s,null,q.a)).join('')}</div>`;
-  if(!soyMama())h+=vSiente();h+=cumple()+vLeft();
+  if(!soyMama())h+=vSiente();h+=vGas()+cumple()+vLeft();
   h+=`<div class="quick"><button data-open="feed" class="q-feed ${fz?'eat':''}">${art('feed')}<div><b>${fz?'Comiendo':'Comida'}</b><div></div><span>${fz?`<strong data-tick="${+fz.at}">${clk(n-fz.at)}</strong><br>Toca al terminar`:lf?ago(lf.at)+'<br>'+esc(title(lf)):'Sin registros'}</span></div></button>
   <button data-open="sleep" class="q-sleep ${z?'on':''}">${art('sleep')}<div><b>${z?'Despertó':'Sueño'}</b><div></div><span>${z?'Duerme desde '+hm(z.at):'Toca al dormirse'}</span></div></button>
   <button data-open="diaper" class="q-diaper">${art('diaper')}<div><b>Pañal</b><div></div><span>${ld?ago(ld.at)+'<br>'+title(ld):'Sin registros'}</span></div></button>
@@ -519,6 +519,12 @@ const calor=()=>ls.get('bebe-calor')===ymd(Date.now());
 const milk=e=>e.k==='formula'||e.k==='mix'||e.k==='materna';
 const limit=e=>{const own=e.k==='materna'?(e.end||e.at)+(calor()?1:2)*H:e.at+H;return e.dl?Math.min(e.dl,own):own};
 function left(){const e=of('feed')[0];if(!e||e.end===null||!milk(e)||e.disc||!(e.prep>e.ml))return null;const t=limit(e);return Date.now()-t<2*H?{e,t,ml:e.prep-e.ml}:null}
+/* provechito: 10 minutos desde que termina de comer. Sale del registro, así que se ve igual en los dos celulares. AAP y KidsHealth: erguido de 10 a 15 min */
+const GMS=10*MIN;let gRang='';
+function gases(){const e=of('feed')[0];if(!e||e.end===null||e.k==='solido'||e.re&&!e.ml||days()>270)return null;const f=e.end||e.at+(e.min||0)*MIN,n=Date.now();return n>=f-MIN&&n<f+GMS+5*MIN&&ls.get('bebe-gas-no')!==e.id?{e,t:f+GMS}:null}
+function vGas(){const g=gases();if(!g)return'';const q=g.t-Date.now(),ok=q>0,y=g.e.gas;
+  return`<div class="note"><div class="lrow"><div><h3>${ok?(y?'Provechito: listo':'Hora del provechito'):'Pasaron los 10 minutos'}</h3><p>${ok?(y?'Tenlo erguido un rato más, para que no devuelva la leche.':'Tenlo erguido y dale palmaditas suaves en la espalda.'):y?'Ya puedes acostarlo, boca arriba.':'Si no eructó, no pasa nada: no siempre sale. Ya puedes acostarlo, boca arriba.'}</p></div>${ok?`<strong data-left="${g.t}">${clk(q)}</strong>`:''}</div>
+  <div class="row">${y?'':'<button class="go" data-a="gas">Ya eructó</button>'}${ok&&!y?'<button class="alt" data-ag="ag_provecho">Cómo</button>':''}<button class="${y||!ok?'alt':'lnk'}" data-a="gasno">${ok?'Quitar':'Listo'}</button></div></div>`}
 function vLeft(){const l=left();if(!l)return'';const n=Date.now(),ok=n<l.t,m=l.e.k==='materna',few=l.t-n<15*MIN;
   return`<div class="note left ${ok?few?'few':'':'hot'}"><div class="lrow"><div><h3>${ok?'Quedaron '+l.ml+' ml':'Desecha los '+l.ml+' ml que sobraron'}</h3><p>${ok?'Puedes ofrecérselos hasta las <b>'+hm(l.t)+'</b>.':'El tiempo seguro terminó a las '+hm(l.t)+'.'}</p></div>${ok?`<strong data-left="${l.t}">${clk(l.t-n)}</strong>`:''}</div>
   <div class="row" style="flex-wrap:nowrap">${ok?`<button class="go" style="flex:1.3;padding:8px" data-a="retry">Intentar de nuevo</button>`:''}<button class="alt" style="flex:1;padding:8px" data-a="toss">Ya lo deseché</button></div>
@@ -698,7 +704,7 @@ function raroM(o,id){const l=measures.filter(m=>m.id!==id&&m.at<=o.at).sort((a,b
 const feedData=()=>{const d=draft,o={k:d.k};if(d.k==='mix'){o.mlf=d.mlf;o.mlm=d.mlm;o.ml=d.mlf+d.mlm}else if(d.k==='formula'||d.k==='materna')o.ml=d.ml;if(d.k==='pecho')o.side=d.side;return o};
 function cstart(){const d=draft,sl=d.kind==='sleep',n=Date.now(),a=T1()&&!T2()?T1():n;if(canW===false)return bad('Necesitas acceso de Editor para guardar.');if(!db)return bad('Aún sin conexión con los datos.');if(sl?asleep():eating())return open(d.kind);if(a>n+MIN||n-a>(sl?20:5)*H)return bad('Revisa la hora de inicio.');
   let o={t:d.kind,at:a,end:null};if(!sl){const x=feedData();o={...o,...x};if(d.re){o.re=d.re;o.dl=d.dl}if(x.ml!=null){o.prep=x.ml;delete o.ml}}const z=saveEv(o,true);if(!z)return;d.z=z;d.prep=z.prep??null;d.s1=a;d.t1=hm(a);d.s2=null;d.t2='';d.day=null;form();draw()}
-function submit(){const d=draft,E=d.ev?{id:d.ev.id,mk:d.ev.mk,by:d.ev.by,who:d.ev.who}:{},note=(d.note||'').trim().slice(0,400)||undefined,n=Date.now(),okT=t=>t>0&&t<=n+2*MIN;
+function submit(){const d=draft,E=d.ev?{id:d.ev.id,mk:d.ev.mk,by:d.ev.by,who:d.ev.who,gas:d.ev.gas}:{},note=(d.note||'').trim().slice(0,400)||undefined,n=Date.now(),okT=t=>t>0&&t<=n+2*MIN;
   if(canW===false)return bad('Necesitas acceso de Editor para guardar.');
   if(d.kind==='who'||d.kind==='settings'){const me=(d.me||'').trim();if(!me)return bad('Escribe tu nombre.');if(d.kind==='settings'){ls.set('bebe-noche',d.tema);noche();if(!d.birth||parseD(d.birth)>n)return bad('Revisa la fecha de nacimiento.');const p={name:(d.name||'').trim()||'Bebé',birth:d.birth,confirmed:true};if(!db)return bad('Aún sin conexión.');wr(()=>db.doc('app/profile').set(p))}
     const ch=me!==myName;myName=me;ls.set('bebe-yo',me);if(ch&&uid&&db)wr(()=>db.doc('people/'+uid).set({name:me})),nube.nombre(me);return true}
@@ -785,7 +791,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   case'igual':{const p=of('feed').find(e=>e.ml&&!e.re&&/formula|materna|mix/.test(e.k)),n=Date.now();if(!p||eating()||canW===false||n-igT<8000)break;igT=n;const o={t:'feed',k:p.k,ml:p.ml,at:n};if(p.k==='mix'){o.mlf=p.mlf;o.mlm=p.mlm}if(p.min>=3){o.min=Math.min(45,p.min);o.at=n-o.min*MIN;o.end=n}saveEv(o);draw();break}
   case'sobro':draft.prep=Math.min(MAX,(draft.k==='mix'?draft.mlf+draft.mlm:draft.ml)+30);form();break;
   case'hot':ls.set('bebe-calor',calor()?'':ymd(Date.now()));draw();break;
-  case'toss':{const l=left();if(l)saveEv({...l.e,disc:true},true);break}
+  case'gas':{const g=gases();if(g)saveEv({...g.e,gas:true},true);draw();break}case'gasno':{const g=gases();if(g)ls.set('bebe-gas-no',g.e.id);draw();break}case'toss':{const l=left();if(l)saveEv({...l.e,disc:true},true);break}
   case'retry':{const l=left();if(!l||Date.now()>=l.t){draw();break}const e=l.e;open('feed');Object.assign(draft,{k:e.k,ml:l.ml,re:e.re||e.id,dl:l.t});if(e.k==='mix'){draft.mlf=r5(l.ml*(e.mlf||0)/(e.ml||1));draft.mlm=l.ml-draft.mlf}cstart();break}
   case'cancelrun':{const v=draft.z;$('dlg').close();delEv(v);break}
   case'del':{const v=draft.ev,m=draft.kind==='measure';$('dlg').close();if(m){const c={...v};delete c.id;wr(()=>db.doc('measures/'+v.id).delete()).then(r=>r&&toast('Medida eliminada',()=>wr(()=>db.doc('measures/'+v.id).set(c)),'Deshacer'))}else delEv(v);break}
@@ -803,7 +809,7 @@ async function boot(){let to=setTimeout(()=>{if(!live){late=true;sync()}},10000)
 const start=d=>{if(d?.tab&&d.tab!=='historial')tab=d.tab;draw();if(d?.draft){draft=d.draft;show()}boot().catch(fail)};
 
 start({});if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});addEventListener('bebe-red',()=>sync());addEventListener('bebe-rechazo',()=>toast('Un registro no se pudo guardar'));
-setInterval(()=>{tick();pTick();document.querySelectorAll('[data-left]').forEach(q=>{const x=q.dataset.left-Date.now();if(x<=0)draw();else q.textContent=clk(x)});const e=document.querySelector('[data-now]');if(e&&document.activeElement!==e){const v=hm(Date.now());if(e.value!==v)e.value=v}},1000);
+setInterval(()=>{{const g=gases();if(g&&Date.now()>=g.t&&gRang!==g.e.id){const v=Date.now()-g.t<9000;gRang=g.e.id;if(v)chime()}}tick();pTick();document.querySelectorAll('[data-left]').forEach(q=>{const x=q.dataset.left-Date.now();if(x<=0)draw();else q.textContent=clk(x)});const e=document.querySelector('[data-now]');if(e&&document.activeElement!==e){const v=hm(Date.now());if(e.value!==v)e.value=v}},1000);
 setInterval(()=>{noche();if(db&&mk(Date.now())!==cur){cur=mk(Date.now());sub(cur)}if(document.hidden)return;if(tab==='hoy'&&!sX&&!document.querySelector('.ev[data-o="1"]'))draw();else urgent()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 const ro=new ResizeObserver(()=>chart());ro.observe($('main'));
