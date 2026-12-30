@@ -6,8 +6,11 @@ const open=()=>new Promise(r=>{try{const q=indexedDB.open('bebe',1);q.onupgraden
 const rd=s=>new Promise(r=>{if(!idb)return r([]);const t=idb.transaction(s).objectStore(s),k=t.getAllKeys(),v=t.getAll();v.onsuccess=()=>r(k.result.map((x,i)=>[x,v.result[i]]));v.onerror=()=>r([])});
 const put=(s,ps)=>new Promise(r=>{if(!idb||!ps.length)return r();const t=idb.transaction(s,'readwrite'),o=t.objectStore(s);for(const[k,v]of ps)v===undefined?o.delete(k):o.put(v,k);t.oncomplete=r;t.onerror=t.onabort=()=>r()});
 const wipe=()=>new Promise(r=>{if(!idb)return r();const t=idb.transaction(['docs','out','meta'],'readwrite');for(const s of['docs','out','meta'])t.objectStore(s).clear();t.oncomplete=r;t.onerror=()=>r()});
-const get=p=>{const o=out.get(p),d=o||docs.get(p);return d&&!d.deleted?d.data:undefined};
-const snap=(p,d)=>({id:p.split('/').pop(),exists:d!==undefined,data:()=>d&&structuredClone(d),metadata:{fromCache:!ready,hasPendingWrites:out.has(p)}});
+const get=p=>{if(!RUTA.test(p))return;const o=out.get(p),d=o||docs.get(p);return d&&!d.deleted?d.data:undefined};
+/* lo que llega de otro celular no se da por bueno: los números son números, las claves cortas no llevan símbolos y los nombres raros se ignoran */
+const NUM=new Set('ml mlf mlm min prep at end kg cm hc c mod'.split(' ')),CLA=new Set('t k q side date time type vax m g h on birth by'.split(' ')),RUTA=/^[a-z]+\/[\w\/.:@-]{1,200}$/;
+const limpia=o=>{if(!o||typeof o!=='object')return o;for(const k of Object.keys(o)){const v=o[k];if(v&&typeof v==='object')limpia(v);else if(v===null||v===undefined)continue;else if(NUM.has(k)&&!Array.isArray(o)){const n=typeof v==='string'&&v.trim()?Number(v):v;if(typeof n==='number'&&isFinite(n))o[k]=n;else delete o[k]}else if(CLA.has(k)&&typeof v==='string'&&/[<>"'&`\\]/.test(v))delete o[k]}return o};
+const snap=(p,d)=>({id:p.split('/').pop(),exists:d!==undefined,data:()=>d&&limpia(structuredClone(d)),metadata:{fromCache:!ready,hasPendingWrites:out.has(p)}});
 const fire=ps=>{for(const l of ls)if(!ps||ps.some(l.m))l.f()};
 const state=()=>{self.__cola=out.size;self.__sinred=bad;self.dispatchEvent(new Event('bebe-red'))};
 async function write(p,data,deleted){const last=Math.max(docs.get(p)?.mod||0,out.get(p)?.mod||0),e={data,deleted,mod:Math.max(Date.now(),last+1)};out.set(p,e);fire([p]);state();await put('out',[[p,e]]);flush()}

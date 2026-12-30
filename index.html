@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Diario del bebé</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MuhVrxLYLmUHdvrhK7mQdG/0IxTDMtaEIyWu8aGthqQ=' 'sha256-NtOXLG9cyOV8FlXOP2pCW4KYyTmOKxKWAFbYYZac0ds='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://yuqyholddkmnyldifhey.supabase.co wss://yuqyholddkmnyldifhey.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#ffd9d6"><meta name="description" content="El diario de tu bebé, compartido en familia.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icono-192.png"><link rel="apple-touch-icon" href="img/icono-180.png">
@@ -140,7 +141,7 @@ input:not([type=range]){background:light-dark(#fff,#ffffff14)}.tw input:not([typ
 header>div{padding-top:calc(16px + env(safe-area-inset-top,0px))}dialog form{padding-top:env(safe-area-inset-top,0px)}.cod{font:600 27px Fredoka,Nunito,sans-serif;letter-spacing:.04em;text-align:center;user-select:all;-webkit-user-select:all}
 </style>
 <script src="config.js"></script><script src="supabase.js"></script><script src="datos.js"></script>
-<script>function noche(){let m='auto';try{m=localStorage.getItem('bebe-noche')||m}catch{}const h=new Date().getHours();document.documentElement.classList.toggle('noche',m==='auto'&&(h>=21||h<7));luz()}function luz(){const R=document.documentElement,h=new Date().getHours(),n=R.classList.contains('noche'),l=n?'noche':h>=17&&h<21?'tarde':h>=5&&h<9?'alba':'dia',m=document.querySelector('meta[name=theme-color]');R.dataset.luz=l;if(m)m.content={noche:'#1f2352',tarde:'#e8b9dc',alba:'#ffd0c4',dia:'#ffd9d6'}[l]}addEventListener('scroll',()=>document.documentElement.classList.toggle('lejos',scrollY>200),{passive:true});noche()</script>
+<script>if(self!==top){document.documentElement.hidden=true;throw 0}function noche(){let m='auto';try{m=localStorage.getItem('bebe-noche')||m}catch{}const h=new Date().getHours();document.documentElement.classList.toggle('noche',m==='auto'&&(h>=21||h<7));luz()}function luz(){const R=document.documentElement,h=new Date().getHours(),n=R.classList.contains('noche'),l=n?'noche':h>=17&&h<21?'tarde':h>=5&&h<9?'alba':'dia',m=document.querySelector('meta[name=theme-color]');R.dataset.luz=l;if(m)m.content={noche:'#1f2352',tarde:'#e8b9dc',alba:'#ffd0c4',dia:'#ffd9d6'}[l]}addEventListener('scroll',()=>document.documentElement.classList.toggle('lejos',scrollY>200),{passive:true});noche()</script>
 </head>
 <body>
 <div id="fondo" aria-hidden="true"><i class="sol"></i><i class="esc"></i><i class="velo"></i></div>
