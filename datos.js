@@ -120,5 +120,7 @@ self.nube={uso,usoNo:us.no,usoCambia(){const n=!us.no();try{n?localStorage.setIt
   async otros(){const{error}=await sb.auth.signOut({scope:'others'});if(error)throw error;try{const g=await navigator.serviceWorker?.getRegistration(),s=await g?.pushManager?.getSubscription();await sb.rpc('drop_push_otros',{p_endpoint:s?.endpoint||''})}catch{}},
   async salir(){saliendo=true;await this.callar().catch(()=>{});await sb.auth.signOut({scope:'local'});await wipe();try{localStorage.removeItem('bebe-yo');localStorage.removeItem('bebe-siento');localStorage.removeItem(UK)}catch{}location.reload()},
   async mejora(v){if(v===undefined){const{data}=await sb.auth.getSession();return!!data.session?.user?.user_metadata?.mejora}const{error}=await sb.auth.updateUser({data:{mejora:v,mejora_el:new Date().toISOString()}});if(error)throw error;return v},
+  /* cuándo respondió mamá, sin qué: para saber cuándo volver a preguntarle */
+  async animo(at){try{await sb.auth.updateUser({data:{animo:String(at)}})}catch{}},
   async borrarCuenta(){const{error}=await sb.rpc('delete_my_account');if(error)throw error;await self.nube.salir()}};
 })();
