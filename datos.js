@@ -37,7 +37,7 @@ const need=(c,t)=>{if(!c)throw{txt:t}};
 /* contraseña olvidada: código por correo, para no salir de la app instalada. Se recuerda una hora por si el celular la cierra mientras buscan el correo */
 const RK='bebe-rec',recu={get(){try{const r=JSON.parse(localStorage.getItem(RK));return r&&Date.now()-r.at<36e5?r.em:''}catch{return''}},set(em){try{em?localStorage.setItem(RK,JSON.stringify({em,at:Date.now()})):localStorage.removeItem(RK)}catch{}}};
 /* política de privacidad y condiciones: se leen dentro de la app. El permiso queda en la cuenta, con fecha y versión */
-const LEG='2026-12-30';
+const LEG='2026-12-31';
 const leer=async q=>{let d=$('leg');if(!d){d=document.createElement('dialog');d.id='leg';document.body.append(d)}d.setAttribute('aria-label',q==='privacidad'?'Política de privacidad':'Condiciones de uso');let h='<p>No pude abrirla. Revisa la conexión.</p>';try{const r=await fetch(q+'.html');if(r.ok)h=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('main').innerHTML}catch{}
   d.innerHTML='<div class="barra"><button type="button" class="alt">Cerrar</button></div><div class="texto">'+h+'</div>';d.querySelector('button').onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-leer]');if(b){e.preventDefault();leer(b.dataset.leer)}});
